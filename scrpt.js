@@ -1,77 +1,107 @@
 
-/* =========================
-   RE:USE - JavaScript
-========================= */
+// ======================================
+// RE:USE MARKETPLACE
+// JavaScript
+// ======================================
 
-// Demo products
-const defaultProducts = [
+// Default products
+const starterProducts = [
   {
     id: 1,
-    name: "Programming Book",
+    name: "The Design of Everyday Things",
     category: "Books",
-    deal: "Exchange",
-    price: 0,
-    description: "A useful programming book in good condition.",
-    owner: "Alex"
+    deal: "Sale",
+    price: 180,
+    description: "A thoughtful design book in good condition.",
+    owner: "Mia",
+    emoji: "📚",
+    date: Date.now() - 60000
   },
   {
     id: 2,
-    name: "Vintage Jacket",
+    name: "Canvas Tote Bag",
     category: "Fashion",
-    deal: "Sale",
-    price: 300,
-    description: "A stylish jacket, gently used.",
-    owner: "Amy"
+    deal: "Exchange",
+    price: 0,
+    description: "Clean and sturdy. Open to exchanging for a book.",
+    owner: "Alex",
+    emoji: "👜",
+    date: Date.now() - 120000
   },
   {
     id: 3,
-    name: "Wireless Mouse",
+    name: "Wireless Headphones",
     category: "Electronics",
-    deal: "Exchange",
-    price: 0,
-    description: "Works perfectly. Looking for a keyboard.",
-    owner: "John"
+    deal: "Sale",
+    price: 450,
+    description: "Works well, with a few signs of use.",
+    owner: "Jamie",
+    emoji: "🎧",
+    date: Date.now() - 180000
   },
   {
     id: 4,
-    name: "Desk Lamp",
+    name: "Ceramic Coffee Cup",
     category: "Lifestyle",
-    deal: "Sale",
-    price: 150,
-    description: "A simple desk lamp for studying.",
-    owner: "Kevin"
+    deal: "Exchange",
+    price: 0,
+    description: "Handmade cup. Looking for a small plant.",
+    owner: "Sam",
+    emoji: "☕",
+    date: Date.now() - 240000
   },
   {
     id: 5,
-    name: "English Dictionary",
-    category: "Books",
+    name: "Classic Denim Jacket",
+    category: "Fashion",
     deal: "Sale",
-    price: 100,
-    description: "A second-hand English dictionary.",
-    owner: "Mary"
+    price: 320,
+    description: "A timeless jacket, gently used.",
+    owner: "Taylor",
+    emoji: "🧥",
+    date: Date.now() - 300000
   },
   {
     id: 6,
-    name: "Backpack",
-    category: "Fashion",
-    deal: "Exchange",
-    price: 0,
-    description: "Good condition backpack.",
-    owner: "Chris"
+    name: "Desk Plant",
+    category: "Lifestyle",
+    deal: "Sale",
+    price: 120,
+    description: "A little green friend for your study desk.",
+    owner: "Chris",
+    emoji: "🪴",
+    date: Date.now() - 360000
   }
 ];
 
-// Load saved products
+// ======================================
+// DATA
+// ======================================
+
+const $ = id => document.getElementById(id);
+
 let products = JSON.parse(
   localStorage.getItem("reuseProducts") || "null"
 );
 
-if (!Array.isArray(products)) {
-  products = defaultProducts;
-  saveProducts();
+if (!Array.isArray(products) || products.length === 0) {
+  products = starterProducts;
 }
 
-// Save products
+let currentUser = JSON.parse(
+  localStorage.getItem("reuseCurrentUser") || "null"
+);
+
+let favorites = JSON.parse(
+  localStorage.getItem("reuseFavorites") || "[]"
+);
+
+let authMode = "register";
+
+// ======================================
+// SAVE DATA
+// ======================================
+
 function saveProducts() {
   localStorage.setItem(
     "reuseProducts",
@@ -79,111 +109,185 @@ function saveProducts() {
   );
 }
 
-// Load saved user
-let currentUser = JSON.parse(
-  localStorage.getItem("reuseCurrentUser") || "null"
-);
+// ======================================
+// PRODUCT DISPLAY
+// ======================================
 
-let authMode = "register";
+function categoryClass(category) {
+  const classes = {
+    Books: "visual-books",
+    Fashion: "visual-fashion",
+    Electronics: "visual-electronics",
+    Lifestyle: "visual-lifestyle"
+  };
 
-// Saved favorites
-let favorites = JSON.parse(
-  localStorage.getItem("reuseFavorites") || "[]"
-);
+  return classes[category] || "visual-lifestyle";
+}
 
-// =========================
-// Display Products
-// =========================
-
-function displayProducts(items = products) {
-  const productList = document.getElementById("product-list");
-  const noResults = document.getElementById("no-results");
-
-  if (!productList) return;
-
-  productList.innerHTML = "";
-
-  if (items.length === 0) {
-    noResults.hidden = false;
-    return;
+function categoryEmoji(product) {
+  if (product.emoji) {
+    return product.emoji;
   }
 
-  noResults.hidden = true;
+  const emojis = {
+    Books: "📚",
+    Fashion: "🧥",
+    Electronics: "🎧",
+    Lifestyle: "☕"
+  };
+
+  return emojis[product.category] || "♻️";
+}
+
+function displayProducts(items = products) {
+  const list = $("product-list");
+
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  $("results-count").textContent =
+    `Showing ${items.length} ${items.length === 1 ? "item" : "items"}`;
+
+  $("no-results").hidden = items.length !== 0;
 
   items.forEach(product => {
-    const card = document.createElement("div");
+
+    const card = document.createElement("article");
     card.className = "product-card";
+
+    // Product image area
+    const visual = document.createElement("div");
+
+    visual.className =
+      `product-visual ${categoryClass(product.category)}`;
+
+    const emoji = document.createElement("span");
+    emoji.textContent = categoryEmoji(product);
+
+    visual.appendChild(emoji);
+
+    // Exchange or sale label
+    const tag = document.createElement("span");
+    tag.className = "deal-tag";
+
+    tag.textContent =
+      product.deal === "Sale" ? "FOR SALE" : "EXCHANGE";
+
+    visual.appendChild(tag);
+
+    // Favorite button
+    const favorite = document.createElement("button");
+
+    favorite.className =
+      "favorite-btn" +
+      (favorites.includes(product.id) ? " active" : "");
+
+    favorite.textContent =
+      favorites.includes(product.id) ? "♥" : "♡";
+
+    favorite.title = "Save to favorites";
+
+    favorite.addEventListener("click", () => {
+      toggleFavorite(product.id);
+    });
+
+    visual.appendChild(favorite);
+
+    // Product information
+    const info = document.createElement("div");
+    info.className = "product-info";
+
+    const top = document.createElement("div");
+    top.className = "product-topline";
+
+    const category = document.createElement("span");
+    category.className = "product-category";
+    category.textContent = product.category;
+
+    const price = document.createElement("span");
+    price.className = "product-price";
+
+    price.textContent =
+      product.deal === "Sale"
+        ? `NT$ ${Number(product.price || 0).toLocaleString()}`
+        : "Exchange";
+
+    top.append(category, price);
 
     const title = document.createElement("h3");
     title.textContent = product.name;
 
-    const category = document.createElement("p");
-    category.textContent = "Category: " + product.category;
-
-    const deal = document.createElement("p");
-    deal.textContent = "Type: " + product.deal;
-
-    const price = document.createElement("p");
-    price.textContent = product.deal === "Sale"
-      ? "Price: NT$ " + Number(product.price || 0)
-      : "Exchange Only";
-
     const description = document.createElement("p");
-    description.textContent = product.description || "";
+    description.className = "product-description";
 
-    const owner = document.createElement("p");
-    owner.textContent = "Posted by: " + (product.owner || "User");
+    description.textContent =
+      product.description || "A pre-loved item looking for a new home.";
 
-    const favoriteButton = document.createElement("button");
-    const isFavorite = favorites.includes(product.id);
+    const meta = document.createElement("div");
+    meta.className = "product-meta";
 
-    favoriteButton.textContent = isFavorite
-      ? "♥ Saved"
-      : "♡ Favorite";
+    const owner = document.createElement("span");
+    owner.className = "product-owner";
+    owner.textContent = `By ${product.owner || "Community member"}`;
 
-    favoriteButton.addEventListener("click", () => {
-      toggleFavorite(product.id);
-    });
+    const date = document.createElement("span");
+    date.textContent = "Pre-loved ♻";
 
-    const contactButton = document.createElement("button");
-    contactButton.textContent = "Contact / Exchange";
-    contactButton.addEventListener("click", () => {
+    meta.append(owner, date);
+
+    // Contact button
+    const contact = document.createElement("button");
+    contact.className = "contact-btn";
+
+    contact.textContent =
+      product.deal === "Exchange"
+        ? "I'm interested in exchanging"
+        : "I'm interested";
+
+    contact.addEventListener("click", () => {
       contactOwner(product);
     });
 
-    card.append(
+    info.append(
+      top,
       title,
-      category,
-      deal,
-      price,
       description,
-      owner,
-      favoriteButton,
-      contactButton
+      meta,
+      contact
     );
 
-    productList.appendChild(card);
+    card.append(visual, info);
+
+    list.appendChild(card);
   });
 }
 
-// =========================
-// Search and Filter
-// =========================
+// ======================================
+// SEARCH AND FILTER
+// ======================================
 
 function filterProducts() {
-  const keyword = document
-    .getElementById("search-input")
-    .value.toLowerCase()
-    .trim();
 
-  const category = document.getElementById("type-filter").value;
-  const deal = document.getElementById("deal-filter").value;
+  const keyword =
+    $("search-input").value.trim().toLowerCase();
 
-  const filtered = products.filter(product => {
-    const matchesKeyword =
-      product.name.toLowerCase().includes(keyword) ||
-      product.category.toLowerCase().includes(keyword) ||
-      (product.description || "").toLowerCase().includes(keyword);
+  const category =
+    $("type-filter").value;
+
+  const deal =
+    $("deal-filter").value;
+
+  const sort =
+    $("sort-filter").value;
+
+  let filtered = products.filter(product => {
+
+    const text =
+      `${product.name} ${product.category} ${product.description || ""}`
+      .toLowerCase();
+
+    const matchesKeyword = text.includes(keyword);
 
     const matchesCategory =
       category === "all" || product.category === category;
@@ -191,82 +295,152 @@ function filterProducts() {
     const matchesDeal =
       deal === "all" || product.deal === deal;
 
-    return matchesKeyword && matchesCategory && matchesDeal;
+    return (
+      matchesKeyword &&
+      matchesCategory &&
+      matchesDeal
+    );
   });
+
+  // Sorting
+  if (sort === "price-low") {
+
+    filtered.sort(
+      (a, b) => (a.price || 0) - (b.price || 0)
+    );
+
+  } else if (sort === "price-high") {
+
+    filtered.sort(
+      (a, b) => (b.price || 0) - (a.price || 0)
+    );
+
+  } else {
+
+    filtered.sort(
+      (a, b) => (b.date || b.id) - (a.date || a.id)
+    );
+  }
 
   displayProducts(filtered);
 }
 
-// =========================
-// Login / Register
-// =========================
+// ======================================
+// LOGIN AND REGISTER
+// ======================================
+
+function updateAccountDisplay() {
+
+  $("welcome-user").textContent =
+    currentUser ? `Hi, ${currentUser.name}` : "";
+
+  $("account-button").hidden = !!currentUser;
+
+  $("logout-button").hidden = !currentUser;
+}
 
 function openAuth() {
-  const dialog = document.getElementById("auth-dialog");
+
   setAuthMode("register");
-  dialog.showModal();
+
+  $("auth-dialog").showModal();
 }
 
 function setAuthMode(mode) {
+
   authMode = mode;
 
   const isRegister = mode === "register";
 
-  document.getElementById("auth-title").textContent =
-    isRegister ? "Create an Account" : "Welcome Back";
+  $("auth-title").textContent =
+    isRegister ? "Create your account" : "Welcome back";
 
-  document.getElementById("name-field").hidden = !isRegister;
+  $("name-field").hidden = !isRegister;
 
-  document.getElementById("auth-name").required = isRegister;
+  $("auth-name").required = isRegister;
 
-  document.getElementById("auth-submit").textContent =
-    isRegister ? "Register" : "Login";
+  $("auth-submit").textContent =
+    isRegister ? "Create account" : "Log in";
 
-  document.getElementById("auth-message").textContent = "";
+  $("register-tab").classList.toggle(
+    "selected",
+    isRegister
+  );
+
+  $("login-tab").classList.toggle(
+    "selected",
+    !isRegister
+  );
+
+  $("auth-message").textContent = "";
 }
 
-document.getElementById("auth-form").addEventListener("submit", function(event) {
+// Register and login form
+$("auth-form").addEventListener("submit", event => {
+
   event.preventDefault();
 
-  const name = document.getElementById("auth-name").value.trim();
-  const email = document.getElementById("auth-email").value.trim().toLowerCase();
-  const password = document.getElementById("auth-password").value;
+  const name =
+    $("auth-name").value.trim();
+
+  const email =
+    $("auth-email").value.trim().toLowerCase();
+
+  const password =
+    $("auth-password").value;
 
   let users = JSON.parse(
     localStorage.getItem("reuseUsers") || "[]"
   );
 
   if (authMode === "register") {
+
     if (!name) {
-      showAuthMessage("Please enter your name.");
+      $("auth-message").textContent =
+        "Please enter your name.";
       return;
     }
 
-    const exists = users.some(user => user.email === email);
+    if (users.some(user => user.email === email)) {
 
-    if (exists) {
-      showAuthMessage("This email is already registered.");
+      $("auth-message").textContent =
+        "This email is already registered. Please log in.";
+
       return;
     }
 
-    // Demo only: never store real passwords this way.
-    users.push({ name, email, password });
+    // Demo account only
+    users.push({
+      name: name,
+      email: email,
+      password: password
+    });
 
-    localStorage.setItem("reuseUsers", JSON.stringify(users));
+    localStorage.setItem(
+      "reuseUsers",
+      JSON.stringify(users)
+    );
 
-    showAuthMessage("Registration successful! Please login.");
+    $("auth-message").textContent =
+      "Account created! You can now log in.";
 
     setAuthMode("login");
-    document.getElementById("auth-email").value = email;
+
+    $("auth-email").value = email;
 
   } else {
+
     const user = users.find(
-      user => user.email === email &&
-              user.password === password
+      user =>
+        user.email === email &&
+        user.password === password
     );
 
     if (!user) {
-      showAuthMessage("Incorrect email or password.");
+
+      $("auth-message").textContent =
+        "Email or password is incorrect.";
+
       return;
     }
 
@@ -281,123 +455,142 @@ document.getElementById("auth-form").addEventListener("submit", function(event) 
     );
 
     updateAccountDisplay();
+
     closeDialog("auth-dialog");
-    alert("Welcome, " + user.name + "!");
   }
 });
 
-function showAuthMessage(message) {
-  document.getElementById("auth-message").textContent = message;
-}
-
-// =========================
-// Account Display
-// =========================
-
-function updateAccountDisplay() {
-  const welcome = document.getElementById("welcome-user");
-  const accountButton = document.getElementById("account-button");
-  const logoutButton = document.getElementById("logout-button");
-
-  if (currentUser) {
-    welcome.textContent = "Hello, " + currentUser.name + "!";
-    accountButton.hidden = true;
-    logoutButton.hidden = false;
-  } else {
-    welcome.textContent = "";
-    accountButton.hidden = false;
-    logoutButton.hidden = true;
-  }
-}
-
+// Logout
 function logout() {
+
   currentUser = null;
 
   localStorage.removeItem("reuseCurrentUser");
 
   updateAccountDisplay();
-
-  alert("You have logged out.");
 }
 
-// =========================
-// Add New Product
-// =========================
+// ======================================
+// ADD NEW PRODUCT
+// ======================================
 
 function openListing() {
+
   if (!currentUser) {
-    alert("Please login before listing an item.");
+
+    alert("Please log in before listing an item.");
+
     openAuth();
+
     return;
   }
 
-  document.getElementById("listing-dialog").showModal();
+  $("listing-dialog").showModal();
 }
 
-document.getElementById("listing-form").addEventListener("submit", function(event) {
+$("listing-form").addEventListener("submit", event => {
+
   event.preventDefault();
 
-  if (!currentUser) {
-    alert("Please login first.");
-    return;
-  }
+  if (!currentUser) return;
 
-  const name = document.getElementById("item-name").value.trim();
-  const category = document.getElementById("item-category").value;
-  const deal = document.getElementById("item-deal").value;
-  const price = Number(document.getElementById("item-price").value);
-  const description = document.getElementById("item-description").value.trim();
+  const name =
+    $("item-name").value.trim();
+
+  const category =
+    $("item-category").value;
+
+  const deal =
+    $("item-deal").value;
+
+  const price =
+    Number($("item-price").value);
+
+  const description =
+    $("item-description").value.trim();
 
   if (!name) {
+
     alert("Please enter an item name.");
+
     return;
   }
 
-  if (!Number.isFinite(price) || price < 0) {
-    alert("Please enter a valid price.");
+  if (
+    !Number.isFinite(price) ||
+    price < 0 ||
+    (deal === "Exchange" && price !== 0)
+  ) {
+
+    alert(
+      "Please enter a valid price. Exchange items should use 0."
+    );
+
     return;
   }
 
-  if (deal === "Exchange" && price !== 0) {
-    alert("Exchange items should have a price of 0.");
-    return;
-  }
+  const emojis = {
+    Books: "📚",
+    Fashion: "🧥",
+    Electronics: "🎧",
+    Lifestyle: "☕"
+  };
 
   const newProduct = {
+
     id: Date.now(),
-    name,
-    category,
-    deal,
-    price,
-    description,
-    owner: currentUser.name
+
+    name: name,
+
+    category: category,
+
+    deal: deal,
+
+    price: price,
+
+    description: description,
+
+    owner: currentUser.name,
+
+    emoji: emojis[category],
+
+    date: Date.now()
   };
 
   products.unshift(newProduct);
 
   saveProducts();
-  displayProducts();
 
-  document.getElementById("listing-form").reset();
+  $("listing-form").reset();
+
   closeDialog("listing-dialog");
 
-  alert("Your item has been published!");
+  filterProducts();
 });
 
-// =========================
-// Favorite Products
-// =========================
+// ======================================
+// FAVORITE PRODUCTS
+// ======================================
 
 function toggleFavorite(id) {
+
   if (!currentUser) {
-    alert("Please login to save favorites.");
+
+    alert("Please log in to save favorites.");
+
     openAuth();
+
     return;
   }
 
   if (favorites.includes(id)) {
-    favorites = favorites.filter(item => item !== id);
+
+    favorites = favorites.filter(
+      itemId => itemId !== id
+    );
+
   } else {
+
     favorites.push(id);
   }
 
@@ -409,49 +602,119 @@ function toggleFavorite(id) {
   filterProducts();
 }
 
-// =========================
-// Contact / Exchange
-// =========================
+// ======================================
+// CONTACT OWNER
+// ======================================
 
 function contactOwner(product) {
+
   if (!currentUser) {
-    alert("Please login to contact the seller.");
+
+    alert("Please log in to continue.");
+
     openAuth();
+
     return;
   }
 
   if (product.owner === currentUser.name) {
+
     alert("This is your own listing.");
+
     return;
   }
 
   alert(
-    "You selected: " + product.name +
-    "\nOwner: " + product.owner +
-    "\n\nThis is a classroom demo. Please arrange contact details separately."
+    `You are interested in: ${product.name}\n` +
+    `Owner: ${product.owner}\n\n` +
+    `This is a class demo. Contact details and messaging are not connected yet.`
   );
 }
 
-// =========================
-// Close Dialog
-// =========================
+// ======================================
+// CLOSE DIALOG
+// ======================================
 
 function closeDialog(id) {
-  document.getElementById(id).close();
+
+  $(id).close();
 }
 
-// =========================
-// Initialize Website
-// =========================
+// ======================================
+// EVENT LISTENERS
+// ======================================
 
-document.getElementById("search-input")
-  .addEventListener("input", filterProducts);
+// Search
+$("search-input").addEventListener(
+  "input",
+  filterProducts
+);
 
-document.getElementById("type-filter")
-  .addEventListener("change", filterProducts);
+// Category filter
+$("type-filter").addEventListener(
+  "change",
+  filterProducts
+);
 
-document.getElementById("deal-filter")
-  .addEventListener("change", filterProducts);
+// Exchange / Sale filter
+$("deal-filter").addEventListener(
+  "change",
+  filterProducts
+);
+
+// Sorting
+$("sort-filter").addEventListener(
+  "change",
+  filterProducts
+);
+
+// Category cards
+document.querySelectorAll(".category-card").forEach(button => {
+
+  button.addEventListener("click", () => {
+
+    $("type-filter").value =
+      button.dataset.category;
+
+    filterProducts();
+
+    $("explore").scrollIntoView({
+      behavior: "smooth"
+    });
+  });
+});
+
+// Mobile menu
+$("menu-toggle").addEventListener("click", () => {
+
+  $("main-nav").classList.toggle("open");
+});
+
+// Close mobile menu after navigation
+document.querySelectorAll("#main-nav a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    $("main-nav").classList.remove("open");
+  });
+});
+
+// Exchange items have no price
+$("item-deal").addEventListener("change", () => {
+
+  const isExchange =
+    $("item-deal").value === "Exchange";
+
+  $("item-price").disabled = isExchange;
+
+  $("item-price").value =
+    isExchange ? 0 : $("item-price").value;
+});
+
+// ======================================
+// INITIALIZE WEBSITE
+// ======================================
 
 updateAccountDisplay();
-displayProducts();
+
+filterProducts();
