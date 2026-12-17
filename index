@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RE:USE - Give Things a Second Life</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>RE:USE</h1>
+  <p>Give Things a Second Life.</p>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#about">About Us</a>
+    <span id="welcome-user"></span>
+    <button id="account-button" onclick="openAuth()">Login / Register</button>
+    <button id="logout-button" onclick="logout()" hidden>Logout</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <h2>Find It. Exchange It. Reuse It.</h2>
+    <p>Give your unused items a new home and discover something new.</p>
+    <button onclick="document.getElementById('explore').scrollIntoView()">
+      Explore Items
+    </button>
+    <button onclick="openListing()">List an Item</button>
+  </section>
+
+  <section id="explore">
+    <h2>Explore Second-hand Items</h2>
+
+    <input id="search-input" type="search"
+      placeholder="Search for books, clothes, electronics...">
+
+    <select id="type-filter">
+      <option value="all">All Categories</option>
+      <option value="Books">Books</option>
+      <option value="Fashion">Fashion</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Lifestyle">Lifestyle</option>
+    </select>
+
+    <select id="deal-filter">
+      <option value="all">All Transaction Types</option>
+      <option value="Exchange">Exchange</option>
+      <option value="Sale">Sale</option>
+    </select>
+
+    <div id="product-list" class="product-grid"></div>
+    <p id="no-results" hidden>No items found. Try another search!</p>
+  </section>
+
+  <section id="about">
+    <h2>About RE:USE</h2>
+    <p>
+      RE:USE is a second-hand exchange platform for university students
+      and the general public. Users can exchange or sell pre-loved items,
+      reduce waste, save money, and support a more sustainable lifestyle.
+    </p>
+  </section>
+</main>
+
+<dialog id="auth-dialog">
+  <form id="auth-form">
+    <h2 id="auth-title">Register</h2>
+
+    <div id="name-field">
+      <label id="name-label" for="auth-name">Name</label>
+      <input id="auth-name" type="text" placeholder="Your name">
+    </div>
+
+    <label for="auth-email">Email</label>
+    <input id="auth-email" type="email" required placeholder="Email">
+
+    <label for="auth-password">Password</label>
+    <input id="auth-password" type="password" required
+      minlength="6" placeholder="At least 6 characters">
+
+    <div>
+      <button type="button" id="register-tab"
+        onclick="setAuthMode('register')">Register</button>
+      <button type="button" id="login-tab"
+        onclick="setAuthMode('login')">Login</button>
+    </div>
+
+    <button type="submit" id="auth-submit">Create Account</button>
+    <p id="auth-message"></p>
+    <button type="button" onclick="closeDialog('auth-dialog')">Close</button>
+  </form>
+</dialog>
+
+<dialog id="listing-dialog">
+  <form id="listing-form">
+    <h2>List a New Item</h2>
+
+    <label for="item-name">Item Name</label>
+    <input id="item-name" required placeholder="Enter item name">
+
+    <label for="item-category">Category</label>
+    <select id="item-category">
+      <option>Books</option>
+      <option>Fashion</option>
+      <option>Electronics</option>
+      <option>Lifestyle</option>
+    </select>
+
+    <label for="item-deal">Transaction Type</label>
+    <select id="item-deal">
+      <option>Exchange</option>
+      <option>Sale</option>
+    </select>
+
+    <label for="item-price">Price (enter 0 if exchange)</label>
+    <input id="item-price" type="number" min="0" value="0">
+
+    <label for="item-description">Description</label>
+    <textarea id="item-description"
+      placeholder="Describe your item"></textarea>
+
+    <button type="submit">Publish Item</button>
+    <button type="button"
+      onclick="closeDialog('listing-dialog')">Cancel</button>
+  </form>
+</dialog>
+
+<footer>
+  <p>© 2026 RE:USE | Give Things a Second Life.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
