@@ -4,103 +4,329 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RE:USE - Give Things a Second Life</title>
+  <meta name="description" content="RE:USE — Give Things a Second Life.">
+  <title>RE:USE — Give Things a Second Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <h1>RE:USE</h1>
-  <p>Give Things a Second Life.</p>
-  <nav>
+<div class="announcement">
+  ♻ A little reuse goes a long way. Give your items a second life.
+</div>
+
+<header class="site-header">
+  <a class="brand" href="#home">
+    <span class="brand-mark">↻</span>
+    <span>RE:<b>USE</b><small>GIVE THINGS A SECOND LIFE</small></span>
+  </a>
+
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+
+  <nav id="main-nav">
     <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
     <a href="#explore">Explore</a>
-    <a href="#about">About Us</a>
-    <span id="welcome-user"></span>
-    <button id="account-button" onclick="openAuth()">Login / Register</button>
-    <button id="logout-button" onclick="logout()" hidden>Logout</button>
+    <a href="#how">How it works</a>
   </nav>
+
+  <div class="header-actions">
+    <span id="welcome-user" class="welcome-user"></span>
+    <button id="account-button" class="btn btn-outline" onclick="openAuth()">Log in</button>
+    <button id="logout-button" class="btn btn-outline" onclick="logout()" hidden>Log out</button>
+    <button class="btn btn-primary" onclick="openListing()">＋ List an item</button>
+  </div>
 </header>
 
 <main>
-  <section id="home" class="hero">
-    <h2>Find It. Exchange It. Reuse It.</h2>
-    <p>Give your unused items a new home and discover something new.</p>
-    <button onclick="document.getElementById('explore').scrollIntoView()">
-      Explore Items
-    </button>
-    <button onclick="openListing()">List an Item</button>
-  </section>
 
-  <section id="explore">
-    <h2>Explore Second-hand Items</h2>
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="hero-copy">
+      <span class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        THE COMMUNITY MARKETPLACE
+      </span>
 
-    <input id="search-input" type="search"
-      placeholder="Search for books, clothes, electronics...">
+      <h1>Good things<br>deserve a <em>second life.</em></h1>
 
-    <select id="type-filter">
-      <option value="all">All Categories</option>
-      <option value="Books">Books</option>
-      <option value="Fashion">Fashion</option>
-      <option value="Electronics">Electronics</option>
-      <option value="Lifestyle">Lifestyle</option>
-    </select>
+      <p class="hero-lead">
+        Pass on what you no longer need.
+        Find something you'll love.
+        Make a little difference, one exchange at a time.
+      </p>
 
-    <select id="deal-filter">
-      <option value="all">All Transaction Types</option>
-      <option value="Exchange">Exchange</option>
-      <option value="Sale">Sale</option>
-    </select>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-large" href="#explore">
+          Explore items <span>↗</span>
+        </a>
+        <button class="btn btn-light btn-large" onclick="openListing()">
+          ＋ Share an item
+        </button>
+      </div>
 
-    <div id="product-list" class="product-grid"></div>
-    <p id="no-results" hidden>No items found. Try another search!</p>
-  </section>
-
-  <section id="about">
-    <h2>About RE:USE</h2>
-    <p>
-      RE:USE is a second-hand exchange platform for university students
-      and the general public. Users can exchange or sell pre-loved items,
-      reduce waste, save money, and support a more sustainable lifestyle.
-    </p>
-  </section>
-</main>
-
-<dialog id="auth-dialog">
-  <form id="auth-form">
-    <h2 id="auth-title">Register</h2>
-
-    <div id="name-field">
-      <label id="name-label" for="auth-name">Name</label>
-      <input id="auth-name" type="text" placeholder="Your name">
+      <div class="hero-proof">
+        <div class="avatar-stack">
+          <i>🌱</i><i>📚</i><i>👕</i>
+        </div>
+        <span>
+          <b>Reuse more. Waste less.</b><br>
+          A better way to pass things on.
+        </span>
+      </div>
     </div>
 
-    <label for="auth-email">Email</label>
-    <input id="auth-email" type="email" required placeholder="Email">
+    <div class="hero-art">
+      <div class="art-circle"></div>
+      <div class="floating-note note-top">↗ FIND YOUR NEXT FAVORITE</div>
+
+      <div class="art-card art-book">
+        <span>📚</span>
+        <b>Read it.<br>Share it.</b>
+      </div>
+
+      <div class="art-card art-bag">
+        <span>👜</span>
+        <b>Style has<br>no expiry.</b>
+      </div>
+
+      <div class="art-card art-plant">
+        <span>🪴</span>
+        <b>Grow a<br>greener habit.</b>
+      </div>
+
+      <div class="floating-note note-bottom">
+        MADE FOR A CIRCULAR LIFE ♻
+      </div>
+    </div>
+
+    <div class="hero-bottom">
+      <span>DISCOVER · EXCHANGE · REPEAT</span>
+      <span>SCROLL TO EXPLORE ↓</span>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="category-section section-wrap" id="categories">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">FIND YOUR SOMETHING</span>
+        <h2>Explore by category</h2>
+      </div>
+      <p>
+        From everyday essentials to unexpected treasures —
+        there's always something worth reusing.
+      </p>
+    </div>
+
+    <div class="category-grid">
+      <button class="category-card cat-books" data-category="Books">
+        <span class="category-icon">📚</span>
+        <span><b>Books</b><small>Stories to pass on</small></span>
+        <i>↗</i>
+      </button>
+
+      <button class="category-card cat-fashion" data-category="Fashion">
+        <span class="category-icon">🧥</span>
+        <span><b>Fashion</b><small>Give style another go</small></span>
+        <i>↗</i>
+      </button>
+
+      <button class="category-card cat-tech" data-category="Electronics">
+        <span class="category-icon">🎧</span>
+        <span><b>Electronics</b><small>Tech worth keeping</small></span>
+        <i>↗</i>
+      </button>
+
+      <button class="category-card cat-life" data-category="Lifestyle">
+        <span class="category-icon">☕</span>
+        <span><b>Lifestyle</b><small>Little things, big joy</small></span>
+        <i>↗</i>
+      </button>
+    </div>
+  </section>
+
+  <!-- PRODUCT MARKET -->
+  <section class="market-section" id="explore">
+    <div class="section-wrap">
+
+      <div class="section-heading market-heading">
+        <div>
+          <span class="eyebrow">THE RE:USE MARKET</span>
+          <h2>Find your next favorite.</h2>
+          <p class="section-subtitle">
+            Pre-loved pieces, ready for their next chapter.
+          </p>
+        </div>
+
+        <button class="btn btn-primary" onclick="openListing()">
+          ＋ List an item
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="search-input" type="search"
+            placeholder="Search items, categories or keywords..."
+            aria-label="Search items">
+          <kbd>SEARCH</kbd>
+        </label>
+
+        <select id="type-filter">
+          <option value="all">All categories</option>
+          <option value="Books">Books</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Lifestyle">Lifestyle</option>
+        </select>
+
+        <select id="deal-filter">
+          <option value="all">All ways to get it</option>
+          <option value="Exchange">Exchange</option>
+          <option value="Sale">For sale</option>
+        </select>
+
+        <select id="sort-filter">
+          <option value="newest">Newest first</option>
+          <option value="price-low">Price: low to high</option>
+          <option value="price-high">Price: high to low</option>
+        </select>
+      </div>
+
+      <div class="results-row">
+        <span id="results-count">Loading items...</span>
+        <span>♡ Save items you love</span>
+      </div>
+
+      <div id="product-list" class="product-grid"></div>
+
+      <p id="no-results" class="empty-state" hidden>
+        No items found. Try another keyword or category.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section section-wrap" id="how">
+    <div class="section-heading centered">
+      <div>
+        <span class="eyebrow">A SIMPLE WAY TO MAKE A DIFFERENCE</span>
+        <h2>How RE:USE works</h2>
+      </div>
+      <p>
+        Three easy steps. More value for your things,
+        less waste for the planet.
+      </p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card">
+        <span class="step-number">01</span>
+        <div class="step-icon">🔎</div>
+        <h3>Find something</h3>
+        <p>Browse categories or search for an item that fits your needs.</p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-number">02</span>
+        <div class="step-icon">💬</div>
+        <h3>Connect with the owner</h3>
+        <p>Choose an item and contact its owner to discuss the details.</p>
+      </article>
+
+      <article class="step-card">
+        <span class="step-number">03</span>
+        <div class="step-icon">♻️</div>
+        <h3>Exchange or buy</h3>
+        <p>Give an item a new home and keep useful things in circulation.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- JOIN BANNER -->
+  <section class="join-banner section-wrap">
+    <div>
+      <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+      <h2>Have something to pass on?</h2>
+      <p>Someone else might be looking for exactly what you have.</p>
+    </div>
+
+    <button class="btn btn-light btn-large" onclick="openListing()">
+      List your first item <span>↗</span>
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <a class="brand footer-brand" href="#home">
+    <span class="brand-mark">↻</span>
+    <span>RE:<b>USE</b><small>GIVE THINGS A SECOND LIFE</small></span>
+  </a>
+  <p>Small exchanges. Big impact.</p>
+  <span>© 2026 RE:USE Marketplace</span>
+</footer>
+
+<!-- LOGIN / REGISTER -->
+<dialog id="auth-dialog" class="modal">
+  <form id="auth-form" class="modal-content">
+    <button type="button" class="modal-close"
+      onclick="closeDialog('auth-dialog')">×</button>
+
+    <span class="eyebrow">WELCOME TO RE:USE</span>
+    <h2 id="auth-title">Create your account</h2>
+    <p class="modal-intro">
+      Join the community and give good things a second life.
+    </p>
+
+    <div id="name-field">
+      <label for="auth-name">Your name</label>
+      <input id="auth-name" type="text" placeholder="e.g. Alex Chen">
+    </div>
+
+    <label for="auth-email">Email address</label>
+    <input id="auth-email" type="email" required placeholder="you@example.com">
 
     <label for="auth-password">Password</label>
     <input id="auth-password" type="password" required
       minlength="6" placeholder="At least 6 characters">
 
-    <div>
+    <div class="auth-switch">
       <button type="button" id="register-tab"
         onclick="setAuthMode('register')">Register</button>
       <button type="button" id="login-tab"
-        onclick="setAuthMode('login')">Login</button>
+        onclick="setAuthMode('login')">Log in</button>
     </div>
 
-    <button type="submit" id="auth-submit">Create Account</button>
-    <p id="auth-message"></p>
-    <button type="button" onclick="closeDialog('auth-dialog')">Close</button>
+    <button type="submit" id="auth-submit" class="btn btn-primary full-btn">
+      Create account
+    </button>
+
+    <p id="auth-message" role="status"></p>
+    <small class="demo-note">
+      Class project demo: use a sample account, not a real password.
+    </small>
   </form>
 </dialog>
 
-<dialog id="listing-dialog">
-  <form id="listing-form">
-    <h2>List a New Item</h2>
+<!-- LIST ITEM -->
+<dialog id="listing-dialog" class="modal">
+  <form id="listing-form" class="modal-content">
+    <button type="button" class="modal-close"
+      onclick="closeDialog('listing-dialog')">×</button>
 
-    <label for="item-name">Item Name</label>
-    <input id="item-name" required placeholder="Enter item name">
+    <span class="eyebrow">PASS IT FORWARD</span>
+    <h2>List an item</h2>
+    <p class="modal-intro">
+      Add a few details to give your item a new home.
+    </p>
+
+    <label for="item-name">Item name</label>
+    <input id="item-name" required maxlength="60"
+      placeholder="What are you sharing?">
 
     <label for="item-category">Category</label>
     <select id="item-category">
@@ -110,29 +336,29 @@
       <option>Lifestyle</option>
     </select>
 
-    <label for="item-deal">Transaction Type</label>
+    <label for="item-deal">How would you like to pass it on?</label>
     <select id="item-deal">
       <option>Exchange</option>
       <option>Sale</option>
     </select>
 
-    <label for="item-price">Price (enter 0 if exchange)</label>
-    <input id="item-price" type="number" min="0" value="0">
+    <div id="price-field">
+      <label for="item-price">Price (NT$) — enter 0 for exchange</label>
+      <input id="item-price" type="number" min="0" value="0">
+    </div>
 
     <label for="item-description">Description</label>
-    <textarea id="item-description"
-      placeholder="Describe your item"></textarea>
+    <textarea id="item-description" maxlength="240"
+      placeholder="Condition, details, or what you'd like to exchange for..."></textarea>
 
-    <button type="submit">Publish Item</button>
-    <button type="button"
-      onclick="closeDialog('listing-dialog')">Cancel</button>
+    <button type="submit" class="btn btn-primary full-btn">
+      Publish item ↗
+    </button>
   </form>
 </dialog>
-
-<footer>
-  <p>© 2026 RE:USE | Give Things a Second Life.</p>
-</footer>
 
 <script src="script.js"></script>
 </body>
 </html>
+
+
